@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+chroma_db/
+
+# Personal files uploaded through the app
+data/documents/*Resume*
