@@ -86,7 +86,7 @@ with st.sidebar:
         show_errors(first_sync)
     indexed = store.sources()
     for name, count in indexed.items():
-        st.markdown(f"- {name} ({count} chunks)")
+        st.markdown(f"- {name} ({count} chunk{'s' if count != 1 else ''})")
     if st.button("Clear chat"):
         st.session_state.messages = []
 

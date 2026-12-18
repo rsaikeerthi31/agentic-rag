@@ -2,6 +2,22 @@
 
 A question-answering agent for company documents, built with Python and LangGraph. A basic RAG pipeline searches once and answers from whatever comes back. This agent decides whether a search is needed, checks the results, and rewrites the query and searches again when something is missing. Answers list the document sections they came from.
 
+![The app answering a question about maternity leave and pay, citing two documents](docs/screenshots/answer.png)
+
+## Screenshots
+
+The answer above combines two documents: the leave policy for the length of leave, and the benefits guide for pay. Each source opens to show the passage used, and "How I got this answer" lists the agent's steps.
+
+When the documents don't cover a question, the agent rewrites the query and searches again. After three searches it says it found nothing instead of guessing:
+
+![The agent searching three times for a pet policy, then saying it could not find one](docs/screenshots/not-found.png)
+
+The start page, with the indexed documents in the sidebar:
+
+![The start page with example questions and the document list](docs/screenshots/home.png)
+
+The screenshots use the sample documents and `openai/gpt-oss-120b` on Groq.
+
 ## How it works
 
 ```mermaid
@@ -83,6 +99,7 @@ rag/documents.py     File reading and chunking
 rag/config.py        Settings
 data/documents/      Sample documents
 tests/               Tests
+docs/screenshots/    Screenshots for this README
 ```
 
 ## Tests

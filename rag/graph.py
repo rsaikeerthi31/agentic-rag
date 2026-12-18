@@ -173,7 +173,8 @@ def describe_step(node: str, update: RAGState) -> str:
                 if update["needs_retrieval"] else "No document search needed.")
     if node == "retrieve":
         names = sorted({d.metadata["source"] for d in update["candidates"]})
-        return (f"Found {len(update['candidates'])} new passages in {', '.join(names)}."
+        count = len(update["candidates"])
+        return (f"Found {count} new passage{'s' if count != 1 else ''} in {', '.join(names)}."
                 if names else "The search returned no new passages.")
     if node == "grade":
         if update["sufficient"]:
